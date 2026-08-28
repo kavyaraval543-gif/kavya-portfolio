@@ -26,11 +26,10 @@ type ButtonAsButton = BaseProps & {
 type Props = ButtonAsLink | ButtonAsButton;
 
 const variants = {
-  primary:
-    "bg-lime-300 text-black hover:bg-lime-200 focus-visible:outline-lime-300",
+  primary: "bg-ink text-paper hover:bg-rust focus-visible:outline-ink",
   secondary:
-    "border border-white/15 text-white hover:border-white/35 hover:bg-white/5 focus-visible:outline-white/50",
-  ghost: "text-white/70 hover:text-white",
+    "border border-ink/25 text-ink hover:border-ink hover:bg-ink/5 focus-visible:outline-ink/50",
+  ghost: "text-ink-muted hover:text-ink",
 };
 
 function useMagnetic() {

@@ -1,6 +1,5 @@
 import { Trophy, Medal, Rocket, BarChart3 } from "lucide-react";
 import { Container } from "./Container";
-import { SectionHeading } from "./SectionHeading";
 import { Reveal } from "./Reveal";
 import { leadershipRoles, achievements } from "@/data/leadership";
 
@@ -8,30 +7,28 @@ const icons = { trophy: Trophy, medal: Medal, rocket: Rocket, chart: BarChart3 }
 
 export function Leadership() {
   return (
-    <section id="leadership" className="relative py-28 md:py-36">
+    <section className="relative py-28 md:py-36">
       <Container>
-        <SectionHeading
-          eyebrow="Leadership"
-          title="Outside the day job."
-          description="Running teams, organizing events, and competing — the same coordination muscle, different arena."
-        />
+        <div className="flex items-baseline justify-between gap-6 border-b border-line pb-6">
+          <Reveal>
+            <h2 className="font-display text-4xl italic tracking-tight text-ink sm:text-5xl">
+              Outside the day job.
+            </h2>
+          </Reveal>
+        </div>
 
-        <div className="mt-14 grid gap-10 lg:grid-cols-[1.1fr_0.9fr]">
-          <div className="space-y-4">
+        <div className="mt-14 grid gap-12 lg:grid-cols-[1.1fr_0.9fr]">
+          <div className="space-y-6">
             {leadershipRoles.map((r, i) => (
               <Reveal key={r.title + r.org} delay={i * 0.08}>
-                <div className="flex gap-5 rounded-xl border border-white/10 bg-white/[0.02] p-5">
-                  <span className="mono-label mt-0.5 shrink-0 text-[11px] text-white/30">
+                <div className="flex gap-5 border-t border-line pt-5">
+                  <span className="label mt-0.5 shrink-0 text-[11px] text-ink-faint">
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <div>
-                    <h3 className="text-base font-medium text-white">{r.title}</h3>
-                    <p className="mono-label mt-1 text-[11px] text-lime-300/70">
-                      {r.org}
-                    </p>
-                    <p className="mt-2 text-sm leading-relaxed text-white/50">
-                      {r.detail}
-                    </p>
+                    <h3 className="text-base font-medium text-ink">{r.title}</h3>
+                    <p className="label mt-1 text-[10px] text-rust">{r.org}</p>
+                    <p className="mt-2 max-w-md text-sm leading-relaxed text-ink-muted">{r.detail}</p>
                   </div>
                 </div>
               </Reveal>
@@ -43,15 +40,13 @@ export function Leadership() {
               const Icon = icons[a.icon];
               return (
                 <Reveal key={a.title + a.detail} delay={i * 0.08}>
-                  <div className="flex h-full flex-col gap-4 rounded-xl border border-white/10 bg-white/[0.02] p-5">
-                    <span className="flex h-9 w-9 items-center justify-center rounded-full border border-lime-300/30 bg-lime-300/10 text-lime-300">
+                  <div className="flex h-full flex-col gap-4 rounded-lg border border-line bg-paper-deep/40 p-5">
+                    <span className="flex h-9 w-9 items-center justify-center rounded-full border border-navy/30 text-navy">
                       <Icon className="h-4 w-4" />
                     </span>
                     <div>
-                      <h4 className="text-sm font-medium text-white">{a.title}</h4>
-                      <p className="mt-1 text-xs leading-relaxed text-white/45">
-                        {a.detail}
-                      </p>
+                      <h4 className="text-sm font-medium text-ink">{a.title}</h4>
+                      <p className="mt-1 text-xs leading-relaxed text-ink-muted">{a.detail}</p>
                     </div>
                   </div>
                 </Reveal>

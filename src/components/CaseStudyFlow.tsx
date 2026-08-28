@@ -2,32 +2,27 @@
 
 import { motion, useReducedMotion } from "framer-motion";
 import { cn } from "@/lib/cn";
-import { accent, AccentKey } from "@/lib/accent";
+import { tone } from "@/lib/tone";
+import type { FlowStep, Tone } from "@/data/projects";
 
-export function FlowDiagram({
+export function CaseStudyFlow({
   steps,
-  accentKey = "lime",
-  className,
+  toneKey = "navy",
 }: {
-  steps: { label: string; sublabel?: string }[];
-  accentKey?: AccentKey;
-  className?: string;
+  steps: FlowStep[];
+  toneKey?: Tone;
 }) {
-  const a = accent[accentKey];
+  const t = tone[toneKey];
   const reduceMotion = useReducedMotion();
 
   return (
-    <div className={cn("w-full overflow-x-auto pb-1", className)}>
+    <div className="w-full overflow-x-auto pb-1">
       <div className="min-w-[560px] sm:min-w-0">
         <div className="relative flex items-center justify-between">
-          <div className="absolute left-0 right-0 top-1/2 h-px -translate-y-1/2 bg-white/10" />
+          <div className="absolute left-0 right-0 top-1/2 h-px -translate-y-1/2 bg-line" />
           {!reduceMotion ? (
             <motion.div
-              className={cn(
-                "absolute top-1/2 h-1.5 w-1.5 -translate-y-1/2 rounded-full",
-                a.dot,
-                a.glow
-              )}
+              className={cn("absolute top-1/2 h-1.5 w-1.5 -translate-y-1/2 rounded-full", t.bg)}
               animate={{ left: ["0%", "100%"] }}
               transition={{ duration: 3.4, repeat: Infinity, ease: "linear" }}
             />
@@ -36,9 +31,9 @@ export function FlowDiagram({
             <div
               key={step.label}
               className={cn(
-                "mono-label relative z-10 flex h-9 items-center justify-center whitespace-nowrap rounded-full border bg-[#0c0d0f] px-4 text-[11px]",
-                a.border,
-                a.text
+                "label relative z-10 flex h-9 items-center justify-center whitespace-nowrap rounded-full border bg-paper px-4 text-[11px]",
+                t.border,
+                t.text
               )}
             >
               {step.label}
@@ -48,10 +43,7 @@ export function FlowDiagram({
         {steps.some((s) => s.sublabel) ? (
           <div className="mt-2 flex items-start justify-between">
             {steps.map((step) => (
-              <span
-                key={step.label}
-                className="flex-1 text-center text-[10px] text-white/35"
-              >
+              <span key={step.label} className="flex-1 text-center text-[10px] text-ink-faint">
                 {step.sublabel}
               </span>
             ))}

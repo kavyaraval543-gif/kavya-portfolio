@@ -1,4 +1,5 @@
-export type Accent = "lime" | "sky" | "amber" | "violet" | "rose" | "emerald";
+export type Tone = "rust" | "navy";
+export type TileSize = "large" | "small" | "narrow";
 
 export type ProjectStat = { label: string; value: string };
 export type FlowStep = { label: string; sublabel?: string };
@@ -12,7 +13,8 @@ export type Project = {
   role?: string;
   summary: string;
   tech: string[];
-  accent: Accent;
+  tone: Tone;
+  size: TileSize;
   visual: "crm" | "olist" | "risk" | "cred" | "swiggy" | "yard";
   stats: ProjectStat[];
   flow?: FlowStep[];
@@ -30,7 +32,8 @@ export const projects: Project[] = [
     summary:
       "A full-stack project management CRM centralizing tracking, quotations, pricing, and KPI dashboards for 65+ concurrent projects.",
     tech: ["React", "Next.js", "Python", "Flask", "PostgreSQL", "Supabase", "Vercel"],
-    accent: "lime",
+    tone: "navy",
+    size: "large",
     visual: "crm",
     stats: [
       { label: "Concurrent projects supported", value: "65+" },
@@ -100,7 +103,8 @@ export const projects: Project[] = [
     summary:
       "A Power BI analysis of 99K+ orders and $16M+ revenue across a 9-table e-commerce data model, built to turn raw order data into decisions.",
     tech: ["Power BI", "SQL", "DAX"],
-    accent: "sky",
+    tone: "navy",
+    size: "large",
     visual: "olist",
     stats: [
       { label: "Orders analyzed", value: "99K+" },
@@ -154,7 +158,8 @@ export const projects: Project[] = [
     summary:
       "Analyzed a $1.98B, 150K-loan portfolio and identified credit utilization as the top default driver — proposing underwriting changes projected to cut losses by ~$60M.",
     tech: ["SQL", "Excel"],
-    accent: "amber",
+    tone: "rust",
+    size: "large",
     visual: "risk",
     stats: [
       { label: "Portfolio analyzed", value: "$1.98B" },
@@ -202,7 +207,8 @@ export const projects: Project[] = [
     summary:
       "Diagnosed a user trust deficit from 100+ reviews, prioritized fixes with RICE, and designed an A/B test to validate impact before a single line of code shipped.",
     tech: ["RICE Prioritization", "A/B Testing", "Product Research"],
-    accent: "violet",
+    tone: "navy",
+    size: "small",
     visual: "cred",
     stats: [
       { label: "User reviews analyzed", value: "100+" },
@@ -257,7 +263,8 @@ export const projects: Project[] = [
     summary:
       "An end-to-end product spec for smarter group food ordering — PRD, competitive research, RICE/MoSCoW prioritization, and a 15-screen UI specification.",
     tech: ["PRD", "Competitive Research", "RICE", "MoSCoW", "UI Spec"],
-    accent: "rose",
+    tone: "navy",
+    size: "narrow",
     visual: "swiggy",
     stats: [
       { label: "Screens specified", value: "15" },
@@ -304,7 +311,8 @@ export const projects: Project[] = [
     summary:
       "An IoT-backed slot booking and QR gate-entry system for container yards, cutting truck check-in time by 35%.",
     tech: ["IoT", "Flask", "SQL", "QR Gate Entry"],
-    accent: "emerald",
+    tone: "navy",
+    size: "small",
     visual: "yard",
     stats: [
       { label: "Check-in time reduction", value: "↓35%" },

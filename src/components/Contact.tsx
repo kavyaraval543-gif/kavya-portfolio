@@ -5,6 +5,7 @@ import { Container } from "./Container";
 import { Button } from "./Button";
 import { Reveal } from "./Reveal";
 import { contact } from "@/data/contact";
+import { feedback } from "@/data/about";
 import { GithubIcon, LinkedinIcon } from "./icons/BrandIcons";
 
 const headline = ["Let's build", "something that", "actually ships."];
@@ -37,33 +38,32 @@ export function Contact() {
   return (
     <section id="contact" className="relative py-28 md:py-40">
       <Container>
-        <div className="mono-label mb-6 flex items-center gap-3 text-[11px] text-white/40">
-          <span className="h-px w-6 bg-white/25" />
+        <div className="label mb-6 flex items-center gap-3 text-[11px] text-ink-faint">
+          <span className="h-px w-6 bg-ink/25" />
           Contact
         </div>
 
-        <h2 className="max-w-4xl text-[11vw] font-medium leading-[0.95] tracking-tight text-white sm:text-[7vw] md:text-[5.5vw] lg:text-[4.6vw]">
+        <h2 className="font-display text-[11vw] italic leading-[0.98] tracking-tight text-ink sm:text-[7vw] md:text-[5.5vw] lg:text-[4.6vw]">
           {headline.map((line, i) => (
             <Reveal key={line} delay={i * 0.1} y={30}>
-              <span className={i === headline.length - 1 ? "block text-lime-300" : "block"}>
+              <span className={i === headline.length - 1 ? "block text-rust" : "block"}>
                 {line}
               </span>
             </Reveal>
           ))}
         </h2>
 
-        <Reveal delay={0.4}>
-          <p className="mt-8 max-w-xl text-base leading-relaxed text-white/50 sm:text-lg">
-            I&apos;m interested in opportunities across Technical Project
-            Management, Product, Data, and Technology.
+        <Reveal delay={0.35}>
+          <p className="label mt-8 text-[12px] text-ink-muted">
+            Product · Technical PM · Data · AI
           </p>
         </Reveal>
 
-        <Reveal delay={0.5}>
-          <div className="mt-10 flex flex-wrap items-center gap-4">
+        <Reveal delay={0.42}>
+          <div className="mt-8 flex flex-wrap items-center gap-4">
             {links[0]?.href ? (
               <Button href={links[0].href} external icon={<ArrowRight className="h-4 w-4" />}>
-                Start a Conversation
+                Get in touch
               </Button>
             ) : null}
           </div>
@@ -78,36 +78,34 @@ export function Contact() {
                   href={l.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/[0.02] p-5 transition-colors duration-300 hover:border-white/25"
+                  data-cursor="open ↗"
+                  className="group flex items-center justify-between gap-3 rounded-lg border border-line bg-paper-deep/40 p-5 transition-colors duration-300 hover:border-ink/30"
                 >
                   <div className="flex items-center gap-3">
-                    <span className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 text-white/50 transition-colors duration-300 group-hover:border-lime-300/40 group-hover:text-lime-300">
+                    <span className="flex h-9 w-9 items-center justify-center rounded-full border border-ink/15 text-ink-muted transition-colors duration-300 group-hover:border-rust group-hover:text-rust">
                       <Icon className="h-4 w-4" />
                     </span>
                     <div>
-                      <p className="mono-label text-[10px] text-white/35">
-                        {l.label}
-                      </p>
-                      <p className="text-sm text-white/70">{l.value}</p>
+                      <p className="label text-[10px] text-ink-faint">{l.label}</p>
+                      <p className="text-sm text-ink-soft">{l.value}</p>
                     </div>
                   </div>
-                  <ArrowRight className="h-4 w-4 text-white/20 transition-transform duration-300 group-hover:translate-x-1 group-hover:text-white/50" />
+                  <ArrowRight className="h-4 w-4 text-ink-faint transition-transform duration-300 group-hover:translate-x-1 group-hover:text-ink" />
                 </a>
               </Reveal>
             );
           })}
         </div>
-      </Container>
 
-      <Container className="mt-24">
-        <div className="flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 sm:flex-row">
-          <p className="mono-label text-[10px] text-white/25">
-            © {new Date().getFullYear()} Kavya Raval
-          </p>
-          <p className="mono-label text-[10px] text-white/25">
-            Built with Next.js, TypeScript &amp; Framer Motion
-          </p>
-        </div>
+        <Reveal delay={0.2}>
+          <div className="mt-16 max-w-lg rotate-[-0.6deg] rounded-lg border border-rust/25 bg-rust/[0.05] p-6">
+            <p className="label text-[10px] text-rust">{feedback.kicker}</p>
+            <p className="font-display mt-2 text-xl italic tracking-tight text-ink">
+              {feedback.line}
+            </p>
+            <p className="mt-2 text-sm leading-relaxed text-ink-muted">{feedback.body}</p>
+          </div>
+        </Reveal>
       </Container>
     </section>
   );
