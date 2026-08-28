@@ -59,27 +59,27 @@ export function Navigation() {
         <motion.div style={{ scaleX }} className="h-full origin-left bg-rust" />
       </div>
 
-      <header className="fixed inset-x-0 top-0 z-[80] flex items-start justify-between px-5 pt-6 sm:px-8 sm:pt-7">
+      <header className="fixed inset-x-0 top-0 z-[80] flex items-center justify-between border-b border-paper/10 bg-ink px-5 py-4 sm:px-8">
         <Link
           href="/"
-          className="font-display text-lg italic text-ink transition-opacity hover:opacity-60"
+          className="font-display text-lg italic text-paper transition-opacity hover:opacity-70"
         >
           Kavya Raval
         </Link>
 
         {isHome ? (
-          <nav className="label hidden items-center gap-7 text-[11px] text-ink-muted md:flex">
+          <nav className="label hidden items-center gap-7 text-[11px] text-paper/55 md:flex">
             {links.map((l) => (
               <a
                 key={l.id}
                 href={l.href}
-                className="relative py-1 transition-colors hover:text-ink"
+                className="relative py-1 transition-colors hover:text-paper"
               >
                 {l.label}
                 {active === l.id ? (
                   <motion.span
                     layoutId="nav-active"
-                    className="absolute -bottom-0.5 left-0 right-0 h-px bg-rust"
+                    className="absolute -bottom-0.5 left-0 right-0 h-px bg-rust-soft"
                     transition={{ type: "spring", stiffness: 400, damping: 32 }}
                   />
                 ) : null}
@@ -89,7 +89,7 @@ export function Navigation() {
         ) : (
           <Link
             href="/#work"
-            className="label hidden text-[11px] text-ink-muted transition-colors hover:text-ink md:inline"
+            className="label hidden text-[11px] text-paper/55 transition-colors hover:text-paper md:inline"
           >
             ← All work
           </Link>
@@ -98,7 +98,7 @@ export function Navigation() {
         <button
           type="button"
           onClick={() => setMenuOpen((v) => !v)}
-          className="flex h-9 w-9 items-center justify-center rounded-full border border-ink/15 text-ink md:hidden"
+          className="flex h-9 w-9 items-center justify-center rounded-full border border-paper/20 text-paper md:hidden"
           aria-label="Toggle menu"
           aria-expanded={menuOpen}
         >

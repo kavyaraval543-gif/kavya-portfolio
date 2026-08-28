@@ -5,6 +5,7 @@ import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion
 import { ArrowRight } from "lucide-react";
 import { Container } from "./Container";
 import { Button } from "./Button";
+import { RotatingBadge } from "./RotatingBadge";
 import { EASE_OUT } from "@/lib/motion";
 
 const TAGS = [
@@ -28,7 +29,7 @@ const TAGS = [
     id: "ai",
     depth: 0.35,
     rotate: 1,
-    className: "left-[6%] bottom-[26%] sm:left-[12%]",
+    className: "right-[4%] top-[40%] sm:right-[13%]",
     content: "coordinating with an AI team",
     dot: false,
   },
@@ -133,6 +134,15 @@ export function Hero() {
             </motion.div>
           </div>
         ))}
+
+        <motion.div
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.8, delay: 1.05, ease: EASE_OUT }}
+          className="absolute right-[6%] top-[56%] hidden lg:block"
+        >
+          <RotatingBadge text="Chaos in · Systems out" />
+        </motion.div>
       </motion.div>
 
       <motion.div style={{ y: headlineY, opacity }}>
